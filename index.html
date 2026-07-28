@@ -28,7 +28,7 @@
   </nav>
 
   <header class="hero">
-    <span class="eyebrow">Propuesta de formulación galénica · Farmacotecnia I</span>
+    <span class="eyebrow">Propuesta de formulación · Módulo Líquidos · Farmacotecnia I</span>
     <h1>Elixir de Acetaminofén 120 mg/5 mL</h1>
     <p>Propuesta técnica para una solución oral pediátrica: racional del vehículo cosolvente, fórmula cuali-cuantitativa, procedimiento de manufactura, control de calidad y estudio de estabilidad acelerada.</p>
   </header>
@@ -52,8 +52,12 @@
         <div class="sec-head">
           <span class="eyebrow-num eyebrow">Sección 01</span>
           <h2>Resumen del producto</h2>
-          <p class="lede">Ficha rápida de la propuesta antes de entrar en el detalle técnico de cada componente.</p>
+          <p class="lede">Ficha de propuesta</p>
         </div>
+        <figure class="molecule-figure">
+          <img src="assets/media/acetaminofen-3d.gif" alt="Modelo molecular giratorio del acetaminofén" />
+          <figcaption class="molecule-caption">Acetaminofén (C₈H₉NO₂)</figcaption>
+        </figure>
         <div class="stat-row">
           <div class="stat"><div class="stat-label">Concentración</div><div class="stat-value">120 mg / 5 mL</div></div>
           <div class="stat"><div class="stat-label">Forma farmacéutica</div><div class="stat-value">Solución oral (elixir)</div></div>
@@ -72,17 +76,57 @@
           <h2>Racional del vehículo cosolvente</h2>
           <p class="lede">Por qué se eligió un sistema ternario agua–etanol–propilenglicol en vez de una solución acuosa simple.</p>
         </div>
-        <div class="prose">
-          <p>El reto central del diseño es mantener disueltos 24 mg/mL de acetaminofén incluso después de que el producto se enfríe a 4 °C, sin que el fármaco cristalice. En sistemas binarios agua–etanol y agua–propilenglicol a 25 °C, la solubilidad del acetaminofén aumenta con la fracción de cosolvente, con máximos reportados alrededor de 80% p/p de etanol y 90% p/p de propilenglicol. Estos máximos coinciden con una zona específica de constante dieléctrica de cada sistema, lo que respalda diseñar el vehículo por la polaridad del medio y no solo por proporciones volumétricas fijas.</p>
-          <p>La fuente consultada no reporta un valor numérico único de constante dieléctrica objetivo a 4 °C, así que el criterio de diseño adoptado aquí es cualitativo: ubicar el vehículo en la zona de polaridad intermedia–alta donde ocurre el máximo de solubilidad, evitando el extremo acuoso puro y dejando margen frente a la caída de temperatura.</p>
-          <p>En pediatría el etanol suele ser indeseable y el propilenglicol debe limitarse por seguridad clínica, de modo que la propuesta prioriza el propilenglicol como cosolvente principal del fármaco y del conservante, mantiene el etanol en un nivel moderado (15% v/v) y suma sorbitol en solución al 70% como vehículo viscoso que aporta capacidad solvente adicional y enmascara sabor.</p>
-        </div>
+        <p class="key-points-intro">Puntos clave del racional de diseño:</p>
+        <ul class="key-points">
+          <li><strong>Reto principal de diseño:</strong> mantener en solución 24 mg/mL de acetaminofén a 4 °C, evitando que el fármaco cristalice al enfriarse.</li>
+          <li>
+            <strong>Comportamiento de los cosolventes (a 25 °C):</strong>
+            <ul class="sub-points">
+              <li>La solubilidad aumenta al incrementar la proporción de cosolvente.</li>
+              <li>Alcanza picos máximos alrededor del 80% p/p en etanol y 90% p/p en propilenglicol.</li>
+              <li>Estos máximos responden a zonas específicas de constante dieléctrica, lo que justifica diseñar el vehículo según la polaridad del medio y no por proporciones volumétricas fijas.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Criterio de diseño térmico:</strong>
+            <ul class="sub-points">
+              <li>Al no disponer de un valor numérico exacto de constante dieléctrica a 4 °C, se utiliza un criterio cualitativo.</li>
+              <li>Se ubica la fórmula en la zona de polaridad intermedia–alta (donde ocurre la máxima solubilidad) para alejarse del extremo acuoso puro y crear un margen de seguridad frente al descenso de temperatura.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Estrategia para uso pediátrico:</strong>
+            <ul class="sub-points">
+              <li><strong>Propilenglicol:</strong> funciona como cosolvente principal para el fármaco y el conservante (dosificado con prudencia por límites de seguridad clínica).</li>
+              <li><strong>Etanol:</strong> se mantiene en un nivel moderado del 15% v/v debido a restricciones en pediatría.</li>
+              <li><strong>Sorbitol (solución al 70%):</strong> se suma como vehículo viscoso para aportar capacidad solvente adicional y enmascarar el sabor del fármaco.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <button class="info-btn" type="button" data-modal-target="modal-justificacion">
+          <span aria-hidden="true">ⓘ</span> Ver texto completo
+        </button>
+
         <div class="card">
           <h3>Sistema cosolvente propuesto (100 mL)</h3>
           <p class="card-sub">Agua purificada 60% v/v · Etanol 96% 15% v/v · Propilenglicol 10% v/v · Sorbitol solución 70% 15% v/v.</p>
         </div>
       </div>
     </section>
+
+    <div class="modal" id="modal-justificacion" hidden>
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-justificacion-title">
+        <button class="modal__close" type="button" data-modal-close aria-label="Cerrar">✕</button>
+        <h3 id="modal-justificacion-title" class="modal__title">Racional del vehículo cosolvente — texto completo</h3>
+        <div class="modal__body">
+          <p>El reto central del diseño es mantener disueltos 24 mg/mL de acetaminofén incluso después de que el producto se enfríe a 4 °C, sin que el fármaco cristalice. En sistemas binarios agua–etanol y agua–propilenglicol a 25 °C, la solubilidad del acetaminofén aumenta con la fracción de cosolvente, con máximos reportados alrededor de 80% p/p de etanol y 90% p/p de propilenglicol. Estos máximos coinciden con una zona específica de constante dieléctrica de cada sistema, lo que respalda diseñar el vehículo por la polaridad del medio y no solo por proporciones volumétricas fijas.</p>
+          <p>La fuente consultada no reporta un valor numérico único de constante dieléctrica objetivo a 4 °C, así que el criterio de diseño adoptado aquí es cualitativo: ubicar el vehículo en la zona de polaridad intermedia–alta donde ocurre el máximo de solubilidad, evitando el extremo acuoso puro y dejando margen frente a la caída de temperatura.</p>
+          <p>En pediatría el etanol suele ser indeseable y el propilenglicol debe limitarse por seguridad clínica, de modo que la propuesta prioriza el propilenglicol como cosolvente principal del fármaco y del conservante, mantiene el etanol en un nivel moderado (15% v/v) y suma sorbitol en solución al 70% como vehículo viscoso que aporta capacidad solvente adicional y enmascara sabor.</p>
+        </div>
+      </div>
+    </div>
 
     <!-- 3. FÓRMULA + CALCULADORA -->
     <section class="doc-section" id="formula">

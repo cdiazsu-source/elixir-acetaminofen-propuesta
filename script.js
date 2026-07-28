@@ -270,6 +270,48 @@
   }
 
   /* ---------------------------------------------------------------------- *
+   * Modales de "texto completo" (botón info -> tarjeta emergente)
+   * ---------------------------------------------------------------------- */
+  function initModals() {
+    var openers = Array.prototype.slice.call(document.querySelectorAll("[data-modal-target]"));
+    var modals = Array.prototype.slice.call(document.querySelectorAll(".modal"));
+    if (!openers.length || !modals.length) return;
+
+    function openModal(id) {
+      var modal = document.getElementById(id);
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      var closeBtn = modal.querySelector(".modal__close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal(modal) {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    openers.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openModal(btn.dataset.modalTarget);
+      });
+    });
+
+    modals.forEach(function (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target.hasAttribute("data-modal-close")) closeModal(modal);
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      modals.forEach(function (modal) {
+        if (!modal.hidden) closeModal(modal);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------- *
    * Navbar: scroll suave + resaltado de sección activa
    * ---------------------------------------------------------------------- */
   function initNav() {
@@ -306,6 +348,7 @@
     initCalculator();
     initSopChecklist();
     initStabilityTimeline();
+    initModals();
     initNav();
   });
 })();
