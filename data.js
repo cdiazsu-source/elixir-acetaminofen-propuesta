@@ -12,9 +12,17 @@
      mg: true si además de gramos quieres ver el equivalente en miligramos.
    - SOP_GROUPS: pasos del procedimiento, agrupados por etapa. Cada paso tiene
      un id único (no lo repitas: se usa para guardar el progreso marcado).
+   - TEAM: autores de la propuesta. Para poner la foto de alguien, agrega
+     "photo: \"assets/team/nombre-archivo.jpg\"" (copia la imagen a esa carpeta
+     primero); mientras "photo" sea null se muestra un círculo con sus iniciales.
    ============================================================================ */
 
 var ELIXIR_DATA = {
+  team: [
+    { name: "César Díaz Suárez", photo: null },
+    { name: "Paula Andrea Rojas", photo: null }
+  ],
+
   ingredients: [
     { name: "Acetaminofén", phase: "acu", base: 2.4, unit: "g", decimals: 3, role: "Principio activo analgésico/antipirético" },
     { name: "Agua purificada", phase: "acu", base: 60, unit: "mL", decimals: 1, role: "Vehículo principal, ajusta volumen final (c.s.p.)" },

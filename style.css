@@ -85,9 +85,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: bala
 }
 .navbar__brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; min-width: 0; }
 .navbar__mark {
-  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center;
-  background: linear-gradient(160deg, var(--accent), var(--accent-2)); color: #fff;
-  font-family: var(--font-display); font-weight: 700; font-size: 0.92rem;
+  height: 30px; width: auto; flex-shrink: 0;
 }
 .navbar__title {
   font-weight: 700; font-size: 0.92rem; border-left: 2px solid var(--accent); padding-left: 0.6rem;
@@ -110,12 +108,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: bala
 .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.4rem); letter-spacing: -0.01em; }
 .hero p { margin: 0.75rem auto 0; color: var(--text-muted); font-size: 1rem; max-width: 58ch; }
 
-.disclaimer {
-  max-width: 760px; margin: 1.4rem auto 0; padding: 0.7rem 1.1rem; background: var(--warn-soft);
-  border: 1px solid var(--warn); border-radius: var(--radius-md); font-size: 0.86rem; color: var(--text); text-align: left;
-}
-.disclaimer strong { color: var(--warn); }
-
 /* ---------- Sections ---------- */
 main { display: flex; flex-direction: column; }
 .doc-section { scroll-margin-top: 4.5rem; padding: 2.75rem 1.25rem; border-top: 1px solid var(--border); }
@@ -130,6 +122,20 @@ main { display: flex; flex-direction: column; }
   background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 4px;
 }
 .sec-head .lede { color: var(--text-muted); margin: 0.7rem 0 0; font-size: 0.95rem; }
+
+/* ---------- Equipo ---------- */
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 1.6rem; }
+.team-card { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; width: 130px; }
+.team-card__avatar {
+  width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0;
+  border: 3px solid var(--accent-soft); background: var(--surface-2);
+}
+.team-card__avatar--photo { object-fit: cover; }
+.team-card__avatar--placeholder {
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 700;
+  font-size: 1.4rem; color: var(--accent);
+}
+.team-card__name { font-weight: 600; font-size: 0.9rem; color: var(--text); line-height: 1.3; }
 
 .prose { margin-top: 1.5rem; }
 .prose p { max-width: 70ch; font-size: 0.96rem; color: var(--text); margin: 0.65rem 0 0; }
@@ -280,8 +286,8 @@ tr.row--dim { opacity: 0.42; }
 .tl-hint { text-align: center; font-size: 0.82rem; color: var(--text-muted); margin-top: 0.75rem; }
 .tl-hint strong { color: var(--accent); }
 
-footer { text-align: center; padding: 2.5rem 1.25rem 3rem; color: var(--text-muted); font-size: 0.8rem; }
-.footer__institutional { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+footer { text-align: center; padding: 2.5rem 1.25rem; color: var(--text-muted); font-size: 0.8rem; }
+.footer__institutional { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
 .footer__logo { height: 56px; width: auto; }
 footer p { max-width: 640px; margin: 0 auto; }
 footer p + p { margin-top: 0.5rem; }

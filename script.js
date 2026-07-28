@@ -13,6 +13,48 @@
   }
 
   /* ---------------------------------------------------------------------- *
+   * Equipo de trabajo (avatar con foto si existe, o iniciales de respaldo)
+   * ---------------------------------------------------------------------- */
+  function initials(name) {
+    var parts = name.trim().split(/\s+/);
+    var first = parts[0] ? parts[0].charAt(0) : "";
+    var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
+    return (first + last).toUpperCase();
+  }
+
+  function initTeam() {
+    var TEAM = ELIXIR_DATA.team;
+    var grid = document.getElementById("team-grid");
+    if (!grid || !TEAM) return;
+
+    TEAM.forEach(function (person) {
+      var card = document.createElement("div");
+      card.className = "team-card";
+
+      var avatar;
+      if (person.photo) {
+        avatar = document.createElement("img");
+        avatar.className = "team-card__avatar team-card__avatar--photo";
+        avatar.src = person.photo;
+        avatar.alt = person.name;
+      } else {
+        avatar = document.createElement("div");
+        avatar.className = "team-card__avatar team-card__avatar--placeholder";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = initials(person.name);
+      }
+
+      var name = document.createElement("span");
+      name.className = "team-card__name";
+      name.textContent = person.name;
+
+      card.appendChild(avatar);
+      card.appendChild(name);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------------------------------------------------------------- *
    * Calculadora de fórmula (con filtro por fase)
    * ---------------------------------------------------------------------- */
   function initCalculator() {
@@ -260,6 +302,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initTeam();
     initCalculator();
     initSopChecklist();
     initStabilityTimeline();
