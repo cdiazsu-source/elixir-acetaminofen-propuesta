@@ -1,265 +1,49 @@
-<title>Propuesta de Formulación — Elixir de Acetaminofén 120 mg/5 mL</title>
-<style>
-  :root {
-    --bg: #F3F5F3;
-    --surface: #FFFFFF;
-    --surface-2: #E8ECE8;
-    --text: #1E2320;
-    --text-muted: #5B655F;
-    --border: #D7DED8;
-    --accent: #9A5610;
-    --accent-soft: #F1E1CC;
-    --accent-2: #A32450;
-    --accent-2-soft: #F5DCE6;
-    --good: #2F7D4F;
-    --good-soft: #DCEFE2;
-    --warn: #96650B;
-    --warn-soft: #F4E7CC;
-    --bad: #B3261E;
-    --bad-soft: #F8DEDC;
-    --font-display: ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", "URW Palladio L", serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
-    --shadow: 0 1px 2px rgba(30,35,32,0.06), 0 4px 14px rgba(30,35,32,0.06);
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141815; --surface: #1C211D; --surface-2: #262C26; --text: #E8ECE7; --text-muted: #9AA69C;
-      --border: #333B34; --accent: #E0942F; --accent-soft: #3A2C15; --accent-2: #E45C88; --accent-2-soft: #3A1E28;
-      --good: #55B784; --good-soft: #16301F; --warn: #D6A23E; --warn-soft: #362A10; --bad: #E5695F; --bad-soft: #3A1C19;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.35);
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141815; --surface: #1C211D; --surface-2: #262C26; --text: #E8ECE7; --text-muted: #9AA69C;
-    --border: #333B34; --accent: #E0942F; --accent-soft: #3A2C15; --accent-2: #E45C88; --accent-2-soft: #3A1E28;
-    --good: #55B784; --good-soft: #16301F; --warn: #D6A23E; --warn-soft: #362A10; --bad: #E5695F; --bad-soft: #3A1C19;
-    color-scheme: dark;
-  }
-  :root[data-theme="light"] {
-    --bg: #F3F5F3; --surface: #FFFFFF; --surface-2: #E8ECE8; --text: #1E2320; --text-muted: #5B655F;
-    --border: #D7DED8; --accent: #9A5610; --accent-soft: #F1E1CC; --accent-2: #A32450; --accent-2-soft: #F5DCE6;
-    --good: #2F7D4F; --good-soft: #DCEFE2; --warn: #96650B; --warn-soft: #F4E7CC; --bad: #B3261E; --bad-soft: #F8DEDC;
-    color-scheme: light;
-  }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propuesta de Formulación — Elixir de Acetaminofén 120 mg/5 mL</title>
+  <meta name="description" content="Propuesta técnica de formulación pediátrica: racional del vehículo, fórmula y calculadora, SOP, control de calidad y estabilidad acelerada." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#resumen">Saltar al contenido</a>
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: auto; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .app { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="navbar__brand" href="#resumen">
+      <span class="navbar__mark" aria-hidden="true">Rx</span>
+      <span class="navbar__title">Elixir APAP 120 mg/5 mL</span>
+    </a>
+    <div class="navbar__links" id="toc-list">
+      <a href="#resumen" data-target="resumen">Resumen</a>
+      <a href="#justificacion" data-target="justificacion">Racional</a>
+      <a href="#formula" data-target="formula">Fórmula</a>
+      <a href="#manufactura" data-target="manufactura">Manufactura</a>
+      <a href="#control-calidad" data-target="control-calidad">Control de calidad</a>
+      <a href="#estabilidad" data-target="estabilidad">Estabilidad</a>
+      <a href="#consideraciones" data-target="consideraciones">Consideraciones</a>
+    </div>
+  </nav>
 
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
-  .site-header { display: flex; flex-direction: column; gap: 0.35rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
-  .eyebrow {
-    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--accent); font-weight: 600;
-  }
-  .site-header h1 { font-size: clamp(1.6rem, 4vw, 2.15rem); letter-spacing: -0.01em; }
-  .site-header p { margin: 0.2rem 0 0; color: var(--text-muted); font-size: 0.98rem; max-width: 68ch; }
-
-  .disclaimer {
-    margin-top: 1.1rem; padding: 0.75rem 1rem; background: var(--warn-soft); border-left: 3px solid var(--warn);
-    border-radius: 4px; font-size: 0.87rem; color: var(--text);
-  }
-  .disclaimer strong { color: var(--warn); }
-
-  /* ---- Document shell: sidebar index + content ---- */
-  .doc-shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 2.75rem; align-items: start; margin-top: 1.85rem; }
-
-  .sidebar { position: sticky; top: 1.25rem; }
-  .sidebar .toc-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.5rem 0.85rem; }
-  .sidebar nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.05rem; border-left: 2px solid var(--border); }
-  .sidebar a {
-    display: block; padding: 0.4rem 0.85rem; font-size: 0.85rem; line-height: 1.3; color: var(--text-muted);
-    text-decoration: none; border-left: 2px solid transparent; margin-left: -2px; border-radius: 0 6px 6px 0;
-    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-  .sidebar a:hover { color: var(--text); }
-  .sidebar a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-  .sidebar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .doc-main { min-width: 0; display: flex; flex-direction: column; gap: 2.75rem; }
-  .doc-section { scroll-margin-top: 1rem; }
-  .doc-section .sec-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-  .doc-section .sec-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); font-weight: 600; }
-  .doc-section h2 { font-size: 1.32rem; }
-  .doc-section > .lede { color: var(--text-muted); margin: 0.55rem 0 0; max-width: 70ch; font-size: 0.96rem; }
-
-  .prose p { max-width: 70ch; font-size: 0.96rem; color: var(--text); margin: 0.65rem 0 0; }
-  .prose p:first-child { margin-top: 0; }
-
-  @media (max-width: 959px) {
-    .doc-shell { grid-template-columns: 1fr; }
-    .sidebar {
-      position: sticky; top: 0; z-index: 6; background: var(--bg); margin: 0 -1.25rem; padding: 0.6rem 1.25rem 0.7rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .sidebar .toc-label { display: none; }
-    .sidebar nav ul { flex-direction: row; overflow-x: auto; border-left: none; gap: 0.3rem; }
-    .sidebar a { border-left: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; white-space: nowrap; margin-left: 0; }
-    .sidebar a.active { border-left: none; border-bottom-color: var(--accent); }
-  }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 1.15rem 1.3rem; box-shadow: var(--shadow); margin-top: 1.1rem;
-  }
-  .card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
-  .card > .card-sub { color: var(--text-muted); font-size: 0.87rem; margin: 0.2rem 0 0; }
-
-  /* Quick-facts (Resumen) */
-  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1.1rem; }
-  .stat { background: var(--surface-2); border-radius: 8px; padding: 0.7rem 0.9rem; }
-  .stat .stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .stat .stat-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.08rem; font-weight: 600; margin-top: 0.15rem; }
-
-  /* Equipment list */
-  .equip-list { columns: 2; column-gap: 1.75rem; margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; color: var(--text-muted); }
-  .equip-list li { break-inside: avoid; margin-bottom: 0.4rem; }
-  @media (max-width: 520px) { .equip-list { columns: 1; } }
-
-  /* Calculator */
-  .vol-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin-top: 1rem; }
-  .vol-field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem; }
-  .vol-field input {
-    font-family: var(--font-mono); font-size: 1.4rem; font-variant-numeric: tabular-nums;
-    width: 9rem; padding: 0.45rem 0.6rem; border-radius: 7px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--text);
-  }
-  .vol-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .presets { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-  .preset-btn {
-    font-family: var(--font-mono); font-size: 0.85rem; padding: 0.42rem 0.7rem; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .table-wrap { overflow-x: auto; margin-top: 0.6rem; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 560px; }
-  th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; }
-  td.qty { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td.role { color: var(--text-muted); font-size: 0.87rem; }
-  .phase-dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 999px; margin-right: 0.4rem; }
-  .phase-dot.alc { background: var(--accent); }
-  .phase-dot.acu { background: var(--accent-2); }
-  .foot-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.75rem; }
-
-  /* SOP checklist */
-  .progress-wrap { display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; }
-  .progress-track { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--good); width: 0%; transition: width 0.25s ease; }
-  .progress-text { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
-  .reset-btn {
-    font-size: 0.82rem; padding: 0.4rem 0.75rem; border-radius: 7px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text-muted); cursor: pointer;
-  }
-  .reset-btn:hover { color: var(--bad); border-color: var(--bad); }
-
-  .sop-group { margin-top: 1.1rem; }
-  .sop-group h3 { display: flex; align-items: center; gap: 0.5rem; }
-  .sop-group h3 .grp-badge {
-    font-family: var(--font-mono); font-size: 0.7rem; color: var(--surface); background: var(--text-muted);
-    padding: 0.1rem 0.45rem; border-radius: 4px;
-  }
-  .sop-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-  .sop-item { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.55rem 0.65rem; border-radius: 7px; background: var(--surface-2); transition: background 0.15s ease; }
-  .sop-item.checked { background: var(--good-soft); }
-  .sop-item input[type="checkbox"] { margin-top: 0.2rem; width: 1.05rem; height: 1.05rem; accent-color: var(--good); flex-shrink: 0; }
-  .sop-item label { font-size: 0.94rem; cursor: pointer; }
-  .sop-item.checked label { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--good); }
-  .sop-item .qty { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
-  .sop-item.checked .qty { color: var(--text-muted); }
-
-  .callout { margin-top: 1.1rem; padding: 0.85rem 1rem; border-radius: 8px; background: var(--accent-2-soft); border-left: 3px solid var(--accent-2); font-size: 0.88rem; }
-  .callout h3 { color: var(--accent-2); font-size: 0.92rem; margin-bottom: 0.4rem; }
-  .callout ul { margin: 0; padding-left: 1.1rem; }
-  .callout li { margin-bottom: 0.3rem; }
-
-  /* QC visuals */
-  .qc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-  .ph-scale { position: relative; height: 34px; margin-top: 1rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .ph-band { position: absolute; top: 0; bottom: 0; }
-  .ph-band.usp { background: var(--accent-soft); }
-  .ph-band.target { background: var(--good); opacity: 0.85; }
-  .ph-labels { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem; }
-  .ph-legend { display: flex; gap: 1rem; font-size: 0.82rem; margin-top: 0.5rem; flex-wrap: wrap; }
-  .ph-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .swatch { width: 0.7rem; height: 0.7rem; border-radius: 3px; display: inline-block; }
-
-  .crit-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
-  .crit-list li { font-size: 0.9rem; padding-left: 1rem; border-left: 2px solid var(--border); }
-  .crit-list b { color: var(--text); }
-
-  .verdict-row { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
-  .verdict { flex: 1; min-width: 220px; border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.88rem; }
-  .verdict.approve { background: var(--good-soft); border: 1px solid var(--good); }
-  .verdict.reject { background: var(--bad-soft); border: 1px solid var(--bad); }
-  .verdict h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .verdict.approve h3 { color: var(--good); }
-  .verdict.reject h3 { color: var(--bad); }
-  .verdict ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
-  .verdict li { margin-bottom: 0.25rem; }
-
-  /* Stability timeline */
-  .timeline { position: relative; display: flex; justify-content: space-between; margin-top: 1.5rem; padding: 0 0.5rem; }
-  .timeline::before { content: ""; position: absolute; top: 9px; left: 0.5rem; right: 0.5rem; height: 2px; background: var(--border); z-index: 0; }
-  .tl-node { position: relative; z-index: 1; text-align: center; flex: 1; }
-  .tl-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); margin: 0 auto; box-shadow: 0 0 0 3px var(--bg); }
-  .tl-label { font-family: var(--font-mono); font-weight: 600; font-size: 0.86rem; margin-top: 0.5rem; color: var(--text); }
-  .tl-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
-
-  footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
-</style>
-
-<div class="app">
-  <header class="site-header">
+  <header class="hero">
     <span class="eyebrow">Propuesta de formulación galénica · Farmacotecnia I</span>
     <h1>Elixir de Acetaminofén 120 mg/5 mL</h1>
     <p>Propuesta técnica para una solución oral pediátrica: racional del vehículo cosolvente, fórmula cuali-cuantitativa, procedimiento de manufactura, control de calidad y estudio de estabilidad acelerada.</p>
+    <div class="disclaimer">
+      <strong>Nota docente:</strong> esta es una propuesta de diseño galénico con fines educativos, no una fórmula industrial aprobada. Valida siempre seguridad pediátrica, compatibilidades y normativa local antes de cualquier uso clínico.
+    </div>
   </header>
 
-  <div class="disclaimer">
-    <strong>Nota docente:</strong> esta es una propuesta de diseño galénico con fines educativos, no una fórmula industrial aprobada. Valida siempre seguridad pediátrica, compatibilidades y normativa local antes de cualquier uso clínico.
-  </div>
-
-  <div class="doc-shell">
-    <aside class="sidebar">
-      <p class="toc-label">Contenido</p>
-      <nav aria-label="Índice de la propuesta">
-        <ul id="toc-list">
-          <li><a href="#resumen" data-target="resumen">Resumen del producto</a></li>
-          <li><a href="#justificacion" data-target="justificacion">Racional del vehículo</a></li>
-          <li><a href="#formula" data-target="formula">Fórmula y calculadora</a></li>
-          <li><a href="#manufactura" data-target="manufactura">Manufactura (SOP)</a></li>
-          <li><a href="#control-calidad" data-target="control-calidad">Control de calidad</a></li>
-          <li><a href="#estabilidad" data-target="estabilidad">Estabilidad acelerada</a></li>
-          <li><a href="#consideraciones" data-target="consideraciones">Consideraciones finales</a></li>
-        </ul>
-      </nav>
-    </aside>
-
-    <div class="doc-main">
-      <!-- 1. RESUMEN -->
-      <section class="doc-section" id="resumen">
-        <div class="sec-head"><span class="sec-num">1</span><h2>Resumen del producto</h2></div>
-        <p class="lede">Ficha rápida de la propuesta antes de entrar en el detalle técnico de cada componente.</p>
+  <main>
+    <!-- 1. RESUMEN -->
+    <section class="doc-section" id="resumen">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 01</span>
+          <h2>Resumen del producto</h2>
+          <p class="lede">Ficha rápida de la propuesta antes de entrar en el detalle técnico de cada componente.</p>
+        </div>
         <div class="stat-row">
           <div class="stat"><div class="stat-label">Concentración</div><div class="stat-value">120 mg / 5 mL</div></div>
           <div class="stat"><div class="stat-label">Forma farmacéutica</div><div class="stat-value">Solución oral (elixir)</div></div>
@@ -267,12 +51,17 @@
           <div class="stat"><div class="stat-label">Vehículo</div><div class="stat-value">Agua–etanol–PG + sorbitol</div></div>
           <div class="stat"><div class="stat-label">pH objetivo</div><div class="stat-value">5,0 – 6,0</div></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 2. JUSTIFICACIÓN -->
-      <section class="doc-section" id="justificacion">
-        <div class="sec-head"><span class="sec-num">2</span><h2>Racional del vehículo cosolvente</h2></div>
-        <p class="lede">Por qué se eligió un sistema ternario agua–etanol–propilenglicol en vez de una solución acuosa simple.</p>
+    <!-- 2. JUSTIFICACIÓN -->
+    <section class="doc-section" id="justificacion">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 02</span>
+          <h2>Racional del vehículo cosolvente</h2>
+          <p class="lede">Por qué se eligió un sistema ternario agua–etanol–propilenglicol en vez de una solución acuosa simple.</p>
+        </div>
         <div class="prose">
           <p>El reto central del diseño es mantener disueltos 24 mg/mL de acetaminofén incluso después de que el producto se enfríe a 4 °C, sin que el fármaco cristalice. En sistemas binarios agua–etanol y agua–propilenglicol a 25 °C, la solubilidad del acetaminofén aumenta con la fracción de cosolvente, con máximos reportados alrededor de 80% p/p de etanol y 90% p/p de propilenglicol. Estos máximos coinciden con una zona específica de constante dieléctrica de cada sistema, lo que respalda diseñar el vehículo por la polaridad del medio y no solo por proporciones volumétricas fijas.</p>
           <p>La fuente consultada no reporta un valor numérico único de constante dieléctrica objetivo a 4 °C, así que el criterio de diseño adoptado aquí es cualitativo: ubicar el vehículo en la zona de polaridad intermedia–alta donde ocurre el máximo de solubilidad, evitando el extremo acuoso puro y dejando margen frente a la caída de temperatura.</p>
@@ -282,12 +71,17 @@
           <h3>Sistema cosolvente propuesto (100 mL)</h3>
           <p class="card-sub">Agua purificada 60% v/v · Etanol 96% 15% v/v · Propilenglicol 10% v/v · Sorbitol solución 70% 15% v/v.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. FÓRMULA + CALCULADORA -->
-      <section class="doc-section" id="formula">
-        <div class="sec-head"><span class="sec-num">3</span><h2>Fórmula cuali-cuantitativa y cálculo de lote</h2></div>
-        <p class="lede">Fórmula propuesta, referenciada a 100 mL. Usa el campo de volumen para escalarla a cualquier tamaño de lote.</p>
+    <!-- 3. FÓRMULA + CALCULADORA -->
+    <section class="doc-section" id="formula">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 03</span>
+          <h2>Fórmula cuali-cuantitativa y cálculo de lote</h2>
+          <p class="lede">Fórmula propuesta, referenciada a 100 mL. Usa el campo de volumen para escalarla a cualquier tamaño de lote.</p>
+        </div>
 
         <div class="card">
           <div class="vol-row">
@@ -309,6 +103,12 @@
             <div class="stat"><div class="stat-label">Frascos ámbar de 100 mL</div><div class="stat-value" id="stat-bottles">1 frasco</div></div>
           </div>
 
+          <div class="filters" role="group" aria-label="Filtrar componentes por fase">
+            <button class="chip chip--active" data-phase="all" type="button">Todos los componentes</button>
+            <button class="chip" data-phase="alc" type="button"><span class="chip__dot" style="color:var(--accent);"></span>Fase alcohólica</button>
+            <button class="chip" data-phase="acu" type="button"><span class="chip__dot" style="color:var(--accent-2);"></span>Fase acuosa</button>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -317,14 +117,19 @@
               <tbody id="ingredient-body"></tbody>
             </table>
           </div>
-          <p class="foot-note">El agua purificada se incorpora en dos tiempos: una porción inicial en la fase acuosa y el resto c.s.p. al aforar el volumen final (ver manufactura, pasos 4 y 11). <span class="phase-dot alc"></span>Fase alcohólica/orgánica &nbsp; <span class="phase-dot acu"></span>Fase acuosa.</p>
+          <p class="foot-note">El agua purificada se incorpora en dos tiempos: una porción inicial en la fase acuosa y el resto c.s.p. al aforar el volumen final (ver manufactura, pasos 4 y 11).</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 4. MANUFACTURA / SOP -->
-      <section class="doc-section" id="manufactura">
-        <div class="sec-head"><span class="sec-num">4</span><h2>Procedimiento de manufactura</h2></div>
-        <p class="lede">Equipos requeridos y checklist de mesa de trabajo para un lote de 100 mL. Tu avance se guarda automáticamente en este dispositivo.</p>
+    <!-- 4. MANUFACTURA / SOP -->
+    <section class="doc-section" id="manufactura">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 04</span>
+          <h2>Procedimiento de manufactura</h2>
+          <p class="lede">Equipos requeridos y checklist de mesa de trabajo para un lote de 100 mL. Toca cada etapa para expandirla; tu avance se guarda automáticamente en este dispositivo.</p>
+        </div>
 
         <div class="card">
           <h3>Equipos y materiales</h3>
@@ -358,12 +163,17 @@
             <li>Observa el producto tras varios días de almacenamiento; si aparece precipitado, revisa las proporciones de cosolventes.</li>
           </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5. CONTROL DE CALIDAD -->
-      <section class="doc-section" id="control-calidad">
-        <div class="sec-head"><span class="sec-num">5</span><h2>Control de calidad inicial</h2></div>
-        <p class="lede">Ensayos, criterios de aceptación y plan de muestreo para liberar un lote recién elaborado.</p>
+    <!-- 5. CONTROL DE CALIDAD -->
+    <section class="doc-section" id="control-calidad">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 05</span>
+          <h2>Control de calidad inicial</h2>
+          <p class="lede">Ensayos, criterios de aceptación y plan de muestreo para liberar un lote recién elaborado.</p>
+        </div>
 
         <div class="card">
           <h3>pH objetivo</h3>
@@ -443,12 +253,17 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 6. ESTABILIDAD -->
-      <section class="doc-section" id="estabilidad">
-        <div class="sec-head"><span class="sec-num">6</span><h2>Estudio de estabilidad acelerada</h2></div>
-        <p class="lede">Verifica el comportamiento del producto bajo condiciones aceleradas, para estimar su tendencia a degradarse o precipitar antes de proponer una vida útil.</p>
+    <!-- 6. ESTABILIDAD -->
+    <section class="doc-section" id="estabilidad">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 06</span>
+          <h2>Estudio de estabilidad acelerada</h2>
+          <p class="lede">Verifica el comportamiento del producto bajo condiciones aceleradas, para estimar su tendencia a degradarse o precipitar antes de proponer una vida útil.</p>
+        </div>
 
         <div class="card">
           <h3>Condiciones de almacenamiento</h3>
@@ -459,28 +274,29 @@
           </div>
           <p class="card-sub" style="margin-top:0.75rem;">Envase igual al de uso normal: frascos ámbar de 100 mL cerrados, almacenados en vertical. Lote ejemplo para este protocolo: 1 L (10 frascos de 100 mL).</p>
 
-          <div class="timeline" role="img" aria-label="Línea de tiempo de muestreo: t0 al inicio, t1 al mes 1, t2 al mes 3">
-            <div class="tl-node"><div class="tl-dot"></div><div class="tl-label">t0</div><div class="tl-sub">Elaboración</div></div>
-            <div class="tl-node"><div class="tl-dot"></div><div class="tl-label">t1</div><div class="tl-sub">1 mes</div></div>
-            <div class="tl-node"><div class="tl-dot"></div><div class="tl-label">t2</div><div class="tl-sub">3 meses</div></div>
+          <div class="stab-timeline" role="group" aria-label="Línea de tiempo de muestreo: toca un punto para ver qué ensayos aplican">
+            <button class="tl-item" type="button" data-time="t0"><div class="tl-year">t0</div><div class="tl-note">Elaboración</div></button>
+            <button class="tl-item" type="button" data-time="t1"><div class="tl-year">t1</div><div class="tl-note">1 mes</div></button>
+            <button class="tl-item" type="button" data-time="t2"><div class="tl-year">t2</div><div class="tl-note">3 meses</div></button>
           </div>
+          <p class="tl-hint" id="tl-hint">Toca <strong>t1</strong> o <strong>t2</strong> para resaltar qué ensayos aplican en ese punto de muestreo.</p>
           <p class="foot-note">Versión docente abreviada de los puntos 0/3/6 meses usados en protocolos formales de estabilidad acelerada. En cada tiempo se retiran y analizan al menos 2–3 frascos.</p>
         </div>
 
         <div class="card">
           <h3>Ensayos repetidos en t1 y t2</h3>
           <div class="table-wrap">
-            <table>
+            <table id="stability-table">
               <thead><tr><th>Ensayo</th><th>Se repite en</th><th>Criterio de aprobación</th></tr></thead>
               <tbody>
-                <tr><td>Aspecto y organolépticos</td><td>t1, t2</td><td class="qty">Sin cambios significativos vs. t0</td></tr>
-                <tr><td>Límpidez y precipitación</td><td>t1, t2</td><td class="qty">Sin precipitado ni cristales visibles</td></tr>
-                <tr><td>pH</td><td>t1, t2</td><td class="qty">3,8–6,1; variación ≤ ±0,5 vs. t0</td></tr>
-                <tr><td>Contenido de acetaminofén (assay)</td><td>t1, t2</td><td class="qty">90,0–110,0 %; pérdida ≤ 10 % vs. t0</td></tr>
-                <tr><td>Productos de degradación</td><td>t1, t2 (si el método lo permite)</td><td class="qty">Sin picos por encima del límite</td></tr>
-                <tr><td>Densidad y viscosidad</td><td>t1, t2</td><td class="qty">Variación &lt; ±5 % vs. t0</td></tr>
-                <tr><td>Contenido de alcohol</td><td>t2 (opcional t1)</td><td class="qty">Variación ≤ ±15 % relativo vs. t0</td></tr>
-                <tr><td>Control microbiológico</td><td>t2 (mínimo)</td><td class="qty">Mismos límites que en t0</td></tr>
+                <tr data-times="t1 t2"><td>Aspecto y organolépticos</td><td>t1, t2</td><td class="qty">Sin cambios significativos vs. t0</td></tr>
+                <tr data-times="t1 t2"><td>Límpidez y precipitación</td><td>t1, t2</td><td class="qty">Sin precipitado ni cristales visibles</td></tr>
+                <tr data-times="t1 t2"><td>pH</td><td>t1, t2</td><td class="qty">3,8–6,1; variación ≤ ±0,5 vs. t0</td></tr>
+                <tr data-times="t1 t2"><td>Contenido de acetaminofén (assay)</td><td>t1, t2</td><td class="qty">90,0–110,0 %; pérdida ≤ 10 % vs. t0</td></tr>
+                <tr data-times="t1 t2"><td>Productos de degradación</td><td>t1, t2 (si el método lo permite)</td><td class="qty">Sin picos por encima del límite</td></tr>
+                <tr data-times="t1 t2"><td>Densidad y viscosidad</td><td>t1, t2</td><td class="qty">Variación &lt; ±5 % vs. t0</td></tr>
+                <tr data-times="t1 t2"><td>Contenido de alcohol</td><td>t2 (opcional t1)</td><td class="qty">Variación ≤ ±15 % relativo vs. t0</td></tr>
+                <tr data-times="t2"><td>Control microbiológico</td><td>t2 (mínimo)</td><td class="qty">Mismos límites que en t0</td></tr>
               </tbody>
             </table>
           </div>
@@ -517,241 +333,33 @@
             <p>Para cada lote y cada tiempo de muestreo se registra: código de lote y fecha de elaboración, condiciones de almacenamiento, resultados numéricos (pH, assay, densidad, viscosidad, contenido de alcohol), observaciones organolépticas y de límpidez, resultados microbiológicos, y la conclusión del analista (Conforme/No conforme). Esta documentación se conserva junto con cromatogramas, fichas de calibración de equipos y cualquier desviación registrada.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 7. CONSIDERACIONES FINALES -->
-      <section class="doc-section" id="consideraciones">
-        <div class="sec-head"><span class="sec-num">7</span><h2>Consideraciones finales</h2></div>
+    <!-- 7. CONSIDERACIONES FINALES -->
+    <section class="doc-section" id="consideraciones">
+      <div class="section-inner">
+        <div class="sec-head">
+          <span class="eyebrow-num eyebrow">Sección 07</span>
+          <h2>Consideraciones finales</h2>
+        </div>
         <div class="prose">
           <p>Esta propuesta se apoya en un ejemplo docente de elixir de acetaminofén (sorbitol, alcohol, propilenglicol, propilparabeno, sacarosa, sacarina, ácido cítrico, colorante y saborizante sobre vehículo acuoso c.s.p. 100 mL) y en datos de solubilidad de sistemas agua–etanol–propilenglicol. No sustituye un dossier regulatorio formal, pero sigue su lógica general de justificación, control de calidad y estabilidad.</p>
           <p>Ajustes finos —reducir el etanol para mayor seguridad pediátrica, modificar el sorbitol por tolerancia gastrointestinal, o sustituir el parabeno por otro conservante— deben decidirse según la edad del paciente, la duración del tratamiento y la normativa local vigente. El contenido de acetaminofén debe confirmarse siempre por un método validado (HPLC) antes de liberar cualquier lote.</p>
         </div>
-      </section>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    Propuesta interactiva basada en el documento docente «Acetaminofén en Elixir — Propuesta Final» (fórmula de referencia a 100 mL). Uso educativo — no reemplaza validación farmacéutica ni regulatoria.
+    <div class="footer__institutional">
+      <img class="footer__logo" src="assets/logos/unal.png" alt="Universidad Nacional de Colombia" />
+    </div>
+    <p>Documento elaborado en el marco de Farmacotecnia I — Universidad Nacional de Colombia.</p>
+    <p>Propuesta interactiva basada en el documento docente «Acetaminofén en Elixir — Propuesta Final» (fórmula de referencia a 100 mL). Uso educativo — no reemplaza validación farmacéutica ni regulatoria.</p>
   </footer>
-</div>
 
-<script>
-(function () {
-  "use strict";
-
-  // ---------- Calculator ----------
-  var INGREDIENTS = [
-    { name: "Acetaminofén", phase: "acu", base: 2.4, unit: "g", decimals: 3, role: "Principio activo analgésico/antipirético" },
-    { name: "Agua purificada", phase: "acu", base: 60, unit: "mL", decimals: 1, role: "Vehículo principal, ajusta volumen final (c.s.p.)" },
-    { name: "Etanol 96%", phase: "alc", base: 15, unit: "mL", decimals: 2, role: "Cosolvente del sistema hidroalcohólico" },
-    { name: "Propilenglicol", phase: "alc", base: 10, unit: "mL", decimals: 2, role: "Cosolvente principal del fármaco y del conservante" },
-    { name: "Sorbitol solución 70%", phase: "acu", base: 15, unit: "mL", decimals: 2, role: "Vehículo viscoso, edulcorante, enmascara sabor" },
-    { name: "Sacarosa", phase: "acu", base: 4, unit: "g", decimals: 2, role: "Edulcorante adicional, mejora palatabilidad" },
-    { name: "Sacarina sódica", phase: "acu", base: 0.008, unit: "g", decimals: 4, mg: true, role: "Edulcorante intenso, refuerza dulzor" },
-    { name: "Ácido cítrico anhidro", phase: "acu", base: 0.18, unit: "g", decimals: 3, role: "Ajuste de pH a 5,0–5,5, mejora estabilidad" },
-    { name: "Propilparabeno", phase: "alc", base: 0.20, unit: "g", decimals: 3, role: "Conservante antimicrobiano" },
-    { name: "Aroma frambuesa/tutti-frutti", phase: "alc", base: 0.5, unit: "mL", decimals: 2, role: "Saborizante, enmascara sabor amargo" },
-    { name: "Colorante Rojo 40", phase: "acu", base: 0.2, unit: "mL", decimals: 2, role: "Colorante, aspecto homogéneo" }
-  ];
-
-  var volumeInput = document.getElementById("volume-input");
-  var presetButtons = Array.prototype.slice.call(document.querySelectorAll(".preset-btn"));
-  var ingredientBody = document.getElementById("ingredient-body");
-  var statApap = document.getElementById("stat-apap");
-  var statDoses = document.getElementById("stat-doses");
-  var statBottles = document.getElementById("stat-bottles");
-
-  function fmt(value, decimals) {
-    var rounded = Number(value.toFixed(decimals));
-    return rounded.toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: decimals });
-  }
-
-  function renderIngredients(volume) {
-    var scale = volume / 100;
-    ingredientBody.innerHTML = "";
-    INGREDIENTS.forEach(function (ing) {
-      var qty = ing.base * scale;
-      var qtyText = fmt(qty, ing.decimals) + " " + ing.unit;
-      if (ing.mg) {
-        qtyText += " (" + fmt(qty * 1000, 2) + " mg)";
-      }
-      var tr = document.createElement("tr");
-      tr.innerHTML =
-        "<td>" + ing.name + "</td>" +
-        "<td><span class=\"phase-dot " + ing.phase + "\"></span>" + (ing.phase === "alc" ? "Alcohólica" : "Acuosa") + "</td>" +
-        "<td class=\"qty\">" + qtyText + "</td>" +
-        "<td class=\"role\">" + ing.role + "</td>";
-      ingredientBody.appendChild(tr);
-    });
-  }
-
-  function recalc() {
-    var volume = parseFloat(volumeInput.value);
-    if (!isFinite(volume) || volume <= 0) volume = 0;
-
-    renderIngredients(volume);
-    statApap.textContent = fmt(volume * 0.024, 3) + " g";
-    statDoses.textContent = fmt(Math.floor(volume / 5), 0) + " dosis";
-    statBottles.textContent = fmt(Math.ceil(volume / 100), 0) + (Math.ceil(volume / 100) === 1 ? " frasco" : " frascos");
-
-    presetButtons.forEach(function (btn) {
-      btn.classList.toggle("active", parseFloat(btn.dataset.vol) === volume);
-    });
-  }
-
-  volumeInput.addEventListener("input", recalc);
-  presetButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      volumeInput.value = btn.dataset.vol;
-      recalc();
-    });
-  });
-
-  recalc();
-
-  // ---------- SOP checklist ----------
-  var SOP_GROUPS = [
-    {
-      title: "Fase alcohólica / orgánica",
-      items: [
-        { id: "s1", html: "Medir <span class=\"qty\">10 mL</span> de propilenglicol y <span class=\"qty\">15 mL</span> de etanol 96%; mezclar suavemente sin agitación vigorosa." },
-        { id: "s2", html: "Pesar <span class=\"qty\">0,20 g</span> de propilparabeno e incorporarlo a la mezcla etanol–propilenglicol bajo agitación suave (no exceder ~40 °C; enfriar a temperatura ambiente antes de continuar)." },
-        { id: "s3", html: "Añadir <span class=\"qty\">0,5 mL</span> de aroma frambuesa/tutti-frutti y mezclar hasta dispersión completa; mantener el vaso tapado." }
-      ]
-    },
-    {
-      title: "Fase acuosa",
-      items: [
-        { id: "s4", html: "Medir <span class=\"qty\">40 mL</span> de agua purificada y añadir <span class=\"qty\">15 mL</span> de sorbitol solución 70%; mezclar hasta homogeneizar." },
-        { id: "s5", html: "Disolver <span class=\"qty\">4 g</span> de sacarosa y, aparte, <span class=\"qty\">8 mg</span> de sacarina sódica en 1–2 mL de agua antes de incorporarla." },
-        { id: "s6", html: "Añadir gradualmente <span class=\"qty\">0,18 g</span> de ácido cítrico anhidro con agitación moderada; verificar que el pH se desplace hacia 5,0–5,5." },
-        { id: "s7", html: "Incorporar <span class=\"qty\">0,2 mL</span> de colorante Rojo 40 y mezclar hasta coloración homogénea." }
-      ]
-    },
-    {
-      title: "Disolución del acetaminofén",
-      items: [
-        { id: "s8", html: "Pesar <span class=\"qty\">2,4 g</span> de acetaminofén e incorporarlo lentamente y por porciones a la fase acuosa, con agitación constante pero suave, evitando espuma." },
-        { id: "s9", html: "Mantener la mezcla a temperatura ambiente (~25 °C); si se templa para facilitar disolución, no superar 40 °C y enfriar antes de continuar." }
-      ]
-    },
-    {
-      title: "Mezcla de fases y ajuste de volumen",
-      items: [
-        { id: "s10", html: "Añadir la fase alcohólica/orgánica a la fase acuosa en chorro fino o por porciones, nunca de golpe; detener si aparece opalescencia y retomar tras clarificar." },
-        { id: "s11", html: "Transferir a un matraz aforado de 100 mL, enjuagar el vaso y completar con agua purificada c.s.p. 100 mL." },
-        { id: "s12", html: "Medir nuevamente el pH; debe mantenerse en 5,0–6,5, ajustando con ácido cítrico si fuera necesario." }
-      ]
-    },
-    {
-      title: "Filtración, control visual y envasado",
-      items: [
-        { id: "s13", html: "Filtrar solo si hay partículas visibles, evitando filtros muy finos que adsorban fármaco o conservante." },
-        { id: "s14", html: "Inspeccionar visualmente: solución límpida u opalescente leve, color homogéneo, sin cristales ni espuma estacionaria." },
-        { id: "s15", html: "Envasar en frascos ámbar de 100 mL, tapar de inmediato y rotular con producto, concentración, lote, fecha, caducidad, conservación y «agitar antes de usar»." }
-      ]
-    }
-  ];
-
-  var STORAGE_KEY = "elixir-apap-sop-v1";
-  var sopGroupsEl = document.getElementById("sop-groups");
-  var progressFill = document.getElementById("progress-fill");
-  var progressText = document.getElementById("progress-text");
-  var resetBtn = document.getElementById("reset-sop");
-
-  function loadState() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
-  }
-  function saveState(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  var totalSteps = SOP_GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0);
-  var state = loadState();
-
-  function updateProgress() {
-    var checked = Object.keys(state).filter(function (k) { return state[k]; }).length;
-    var pct = totalSteps ? Math.round((checked / totalSteps) * 100) : 0;
-    progressFill.style.width = pct + "%";
-    progressText.textContent = checked + " / " + totalSteps;
-  }
-
-  SOP_GROUPS.forEach(function (group) {
-    var wrap = document.createElement("div");
-    wrap.className = "sop-group";
-    var heading = document.createElement("h3");
-    heading.innerHTML = group.title + " <span class=\"grp-badge\">" + group.items.length + " pasos</span>";
-    wrap.appendChild(heading);
-
-    var list = document.createElement("ul");
-    list.className = "sop-list";
-
-    group.items.forEach(function (item) {
-      var li = document.createElement("li");
-      li.className = "sop-item" + (state[item.id] ? " checked" : "");
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.id = item.id;
-      cb.checked = !!state[item.id];
-      var label = document.createElement("label");
-      label.setAttribute("for", item.id);
-      label.innerHTML = item.html;
-
-      cb.addEventListener("change", function () {
-        state[item.id] = cb.checked;
-        li.classList.toggle("checked", cb.checked);
-        saveState(state);
-        updateProgress();
-      });
-
-      li.appendChild(cb);
-      li.appendChild(label);
-      list.appendChild(li);
-    });
-
-    wrap.appendChild(list);
-    sopGroupsEl.appendChild(wrap);
-  });
-
-  updateProgress();
-
-  resetBtn.addEventListener("click", function () {
-    state = {};
-    saveState(state);
-    document.querySelectorAll(".sop-item input[type=checkbox]").forEach(function (cb) {
-      cb.checked = false;
-      cb.closest(".sop-item").classList.remove("checked");
-    });
-    updateProgress();
-  });
-
-  // ---------- Table of contents: smooth scroll + scrollspy ----------
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#toc-list a"));
-  var sections = Array.prototype.slice.call(document.querySelectorAll(".doc-section"));
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  tocLinks.forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      var target = document.getElementById(link.dataset.target);
-      if (target) {
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      }
-    });
-  });
-
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          tocLinks.forEach(function (link) {
-            link.classList.toggle("active", link.dataset.target === entry.target.id);
-          });
-        }
-      });
-    }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
-
-    sections.forEach(function (s) { observer.observe(s); });
-  }
-})();
-</script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
